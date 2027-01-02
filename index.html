@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proposals: landing pages and names</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:400 15.5px/1.6 'Inter',system-ui,sans-serif;color:#1c1a17;background:#f6f3ec;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+main{max-width:1320px;margin:0 auto;padding:clamp(36px,7vh,80px) clamp(20px,4vw,56px) 80px}
+h1{font:500 clamp(38px,4.6vw,64px)/1.03 'EB Garamond',Georgia,serif;letter-spacing:-.012em}
+h2{font:500 clamp(28px,2.8vw,40px)/1.1 'EB Garamond',Georgia,serif;margin:clamp(64px,10vh,110px) 0 14px}
+.intro{max-width:44em;margin-top:18px;color:#4a453d}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 0;margin-top:30px;background:rgba(246,243,236,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #ddd6c8}
+.bar .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a7265;margin-right:6px}
+.chip{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;border:1px solid #cfc7b7;font-size:14px;font-weight:500;line-height:1}
+.chip:hover{border-color:#1c1a17}
+.chip.on{background:#1c1a17;border-color:#1c1a17;color:#f6f3ec}
+.bar .gap{flex:1}
+.more{font-size:13.5px;margin-left:6px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(22px,3vw,44px);margin-top:30px}
+.card{text-decoration:none;display:block}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#ddd6c8;box-shadow:0 1px 0 rgba(0,0,0,.06),0 18px 40px -22px rgba(40,30,10,.45);transition:transform .25s}
+.card:hover .thumb{transform:translateY(-3px)}
+.thumb iframe{position:absolute;left:0;top:0;width:1600px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+.cap{display:flex;gap:14px;align-items:baseline;margin-top:14px}
+.cap b{font:500 23px/1.2 'EB Garamond',Georgia,serif;white-space:nowrap}
+.cap b i{font:500 12px 'Inter',sans-serif;font-style:normal;letter-spacing:.1em;color:#8a8172;margin-right:8px}
+.cap span{color:#5b554b;font-size:14.5px;line-height:1.5}
+.pick{background:#1c1a17;color:#f3efe6;border-radius:12px;padding:clamp(22px,3vw,36px);margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px)}
+.pick b{display:block;font:500 clamp(34px,3.6vw,52px)/1 'EB Garamond',Georgia,serif;margin-bottom:10px}
+.pick small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:12px}
+.pick p{opacity:.86;max-width:34em}
+table{width:100%;border-collapse:collapse;margin-top:26px;font-size:14.5px}
+th{text-align:left;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7a7265;font-weight:500;padding:10px 14px 10px 0;border-bottom:1px solid #1c1a17}
+td{vertical-align:top;padding:16px 14px 16px 0;border-bottom:1px solid #ddd6c8;line-height:1.5}
+td:first-child{white-space:nowrap}
+td:first-child button{all:unset;cursor:pointer;font:500 26px/1 'EB Garamond',Georgia,serif;border-bottom:1px solid transparent}
+td:first-child button:hover{border-color:currentColor}
+td:first-child em{display:block;font-style:normal;font-size:12.5px;color:#8a8172;margin-top:6px}
+.free{color:#2f6b3f;white-space:nowrap}.taken{color:#8a3a22;white-space:nowrap}
+.note{color:#5b554b;max-width:52em;margin-top:14px}
+ul.plain{margin:14px 0 0;padding-left:1.1em;color:#4a453d;max-width:54em}
+ul.plain li{margin-bottom:8px}
+.tw{overflow-x:auto}
+@media(max-width:860px){.grid,.pick{grid-template-columns:1fr}table{min-width:760px}}
+.menu{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:clamp(28px,5vh,56px);font-size:14px}
+.menu b{font:500 22px/1 'EB Garamond',Georgia,serif;letter-spacing:-.02em;margin-right:auto}
+.menu a{text-decoration:none;padding:8px 14px;border-radius:999px;color:#4a453d}
+.menu a:hover{color:#1c1a17;background:rgba(28,26,23,.06)}
+.menu a.on{background:#1c1a17;color:#f6f3ec}
+</style>
+</head>
+<body>
+<main>
+  <nav class="menu"><b>design examples</b><a href="index.html" class="on">Landing pages</a><a href="index.html#names-h">Name shortlist</a><a href="names.html">All 63 names</a><a href="01-feld.html">Start with page 1 →</a></nav>
+  <h1>Seventeen lean landing pages,<br>sixty-three shorter names.</h1>
+  <p class="intro">Alternatives to the current wholegrain.finance start page: one picture, one sentence, one button, in the spirit of the LIQID and Arch references. Each page is a full-height hero with a short section below it. Pick a name and every page shows it, so designs and names can be judged together. On a page, the arrow keys move to the next design.</p>
+
+  <div class="bar" id="bar">
+    <span class="lbl">Name</span>
+    <span id="chips"></span>
+    <span class="gap"></span>
+    <span class="lbl">Copy</span>
+    <button class="chip" data-lang="de">DE</button>
+    <button class="chip" data-lang="en">EN</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="note">The pictures are drawn in code so the pages work as plain files. They show the mood and the layout; a real page would use photography or a short film loop in the same place. Nav links and buttons lead nowhere yet. The ledger figures in “Papier” and “Beleg” are invented samples. Pages 13 to 17 are the light set: white, the existing wholegrain mark, and the current typeface (EB Garamond over Source Serif 4).</p>
+
+  <h2 id="names-h">Names</h2>
+  <p class="note"><a href="names.html"><b>names.html</b></a> holds the full list: 63 names, most from nature around grain, each checked at the registries for .finance, .com and .de. Below is the first round with reasons.</p>
+  <p class="note">“Wholegrain” is hard for German speakers three times over: the <i>wh</i>, the <i>l</i> running into <i>gr</i>, and the bread aisle it brings to mind. The candidates below are one or two syllables and sound the same in German and English. Most keep the grain idea, so the story and the logo survive a rename.</p>
+
+  <div class="pick">
+    <div><small>First choice</small><b>Emmer</b><p>An ancient wheat, among the first grains people farmed. Two syllables, said the same in both languages, and it reads like the surname on a private bank's door. The grain story stays, the tongue twister goes.</p></div>
+    <div><small>Second choice</small><b>Einkorn</b><p>The oldest cultivated wheat, and literally “one grain”: one ledger, one source for every number. English uses the German word unchanged. It sits one letter from Einhorn, which is either a nice wink or a pun too many.</p></div>
+  </div>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>Name</th><th>What it means</th><th>Why it could fit</th><th>Watch out</th><th>Domains</th></tr></thead>
+    <tbody id="names"></tbody>
+  </table>
+  </div>
+
+  <p class="note"><b>Looked at and passed over.</b></p>
+  <ul class="plain">
+    <li><b>Kern</b> (kernel, core): fits well, but kern.finance and kern.io are taken and many firms carry the name.</li>
+    <li><b>Summa</b> (after Pacioli's 1494 book that set down double-entry bookkeeping): taken, and Summa Equity is a private equity firm.</li>
+    <li><b>Kontor</b> (the merchant's counting house): taken, and Kontora is a multi-family office in Hamburg.</li>
+    <li><b>Saldo, Folio, Ordo</b>: all taken on .finance and in use by other finance companies.</li>
+    <li><b>Korn</b>: free, short and the literal word, but in Germany it is first a schnapps and second a band.</li>
+  </ul>
+
+  <p class="note">Domain status is a DNS lookup made on 18 December 2026: “free” means no name servers answered, which usually means unregistered. It is not a registrar check and not a trademark search. A quick web search found no wealth or fund software company under any of the eight names. Before deciding, check the short list at a registrar and in the DPMA and EUIPO registers.</p>
+</main>
+
+<script>
+(() => {
+  const PAGES = [
+    ['01-feld.html', 'Feld', 'A grain field at last light. Keeps the grain story; copy low on the left as on LIQID.'],
+    ['02-grat.html', 'Grat', 'A ridge at blue hour, one face still in the sun. Sans headline and one button, as on Arch.'],
+    ['03-fenster.html', 'Fenster', 'Window light on a plaster wall, leaf shadows moving. The calm of a home, without a stock model.'],
+    ['04-papier.html', 'Papier', 'No picture: paper, ink, one very large sentence and three ledger lines.'],
+    ['05-horizont.html', 'Horizont', 'Open water after sunrise, the light path moving. The quietest page, everything centred.'],
+    ['06-sternbild.html', 'Sternbild', 'A night sky where stars join into a structure. The only one that hints at the product.'],
+    ['07-ringe.html', 'Ringe', 'The cross-section of a tree, one ring per year. A drawing, not a photograph.'],
+    ['08-nebel.html', 'Nebel', 'A forest in fog: see the forest and every tree. Overview and detail in one picture.'],
+    ['09-linien.html', 'Linien', 'A landscape made only of moving lines. The most abstract, the most tech.'],
+    ['10-mohn.html', 'Mohn', 'A poster: a field in thin lines and one red poppy. Needs no photograph at all.'],
+    ['11-bogen.html', 'Bogen', 'An arcade in low sun, light falling through in a rhythm. Permanence without a mountain.'],
+    ['12-zug.html', 'Zug', 'Cranes crossing a dawn sky in formation, small in a large sky.'],
+    ['13-mitte.html', 'Mitte', 'White, everything centred: the existing mark, one sentence, one button. Current wordmark and typeface.'],
+    ['14-aehre.html', 'Ähre', 'The existing mark as the only picture, very large in ink on white. Copy low on the left.'],
+    ['15-reihe.html', 'Reihe', 'A field made of the mark: a row of pale stalks, one in ink. Many positions, one ledger.'],
+    ['16-beleg.html', 'Beleg', 'One ledger line and the document it came from, in hairlines on white. Hints at the product.'],
+    ['17-klarheit.html', 'Klarheit', 'The field of ears from “Mohn” in pale straw on white, no poppy. Current mark and typeface, the sentence from “Horizont”.'],
+  ];
+  const NAMES = [
+    ['Wholegrain', '', '', '', '', ''],
+    ['Emmer', 'EM-mer', 'An ancient wheat, among the first grains farmed.', 'Keeps the grain story. Reads like a private-bank surname.', 'Also a surname and a river in Germany. The short domains are gone.', '<span class="free">emmer.finance free</span><br><span class="taken">.com .de .io taken</span>'],
+    ['Einkorn', 'INE-korn', 'The oldest cultivated wheat. Literally “one grain”.', 'One grain, one source of truth. A German word English already uses.', 'The Einhorn echo may read as a pun. Known from the health-food shelf.', '<span class="free">einkorn.finance .io .app free</span><br><span class="taken">.com .de taken</span>'],
+    ['Halm', 'HALM', 'The stalk that carries the ear of grain.', 'One syllable. What carries the wealth. To an English ear it sits next to “calm”.', 'An unknown word in English. Halm is also a maker of drinking straws.', '<span class="free">halm.finance free</span><br><span class="taken">.de .io taken</span>'],
+    ['Farro', 'FAR-ro', 'Italian for emmer.', 'Warm, and easy to say in any language.', 'Means nothing in German. Feels like a food brand.', '<span class="free">farro.finance .co free</span><br><span class="taken">.de .io taken</span>'],
+    ['Granum', 'GRAH-num', 'Latin for grain, the root of “granular”.', 'Weight and seriousness. Fits data kept at the level of the single entry.', 'Sounds like a law firm. Several small companies use it.', '<span class="free">granum.finance .co free</span><br><span class="taken">.de .io taken</span>'],
+    ['Ganz', 'GANTS', 'German for “whole”.', 'The first half of Wholegrain, translated. Pairs with “das ganze Bild”.', 'Sounds exactly like Gans, the goose. A common word is hard to protect and to search for.', '<span class="free">ganz.finance free</span><br><span class="taken">.de .io taken</span>'],
+    ['Stamm', 'SHTAM', 'Trunk and lineage, as in Stammbaum and Stammkapital.', 'Family and capital in one word.', 'English speakers read “stam”. Stammtisch is never far away.', '<span class="free">stamm.finance free</span><br><span class="taken">.de .io taken</span>'],
+    ['Lotse', 'LOT-seh', 'The harbour pilot who brings ships in.', 'Fits the idea of a professional at the helm.', 'English speakers cannot say it on sight. Leaves the grain story behind.', '<span class="free">lotse.finance free</span><br><span class="taken">.de .io taken</span>'],
+  ];
+  const get = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
+  const CHIPS = ['Wholegrain', 'Emmer', 'Einkorn', 'Halm', 'Saat', 'Linde', 'Buche', 'Ulme', 'Grat', 'Kranich', 'Kustos', 'Testat', 'Fazit'];
+  let name = new URLSearchParams(location.search).get('name') || get('wg-prop-name') || 'Wholegrain', lang = get('wg-prop-lang') === 'en' ? 'en' : 'de';
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = PAGES.map(([f, t, d], i) => `
+    <a class="card" data-f="${f}">
+      <div class="thumb"><iframe tabindex="-1" title="${t}"></iframe></div>
+      <div class="cap"><b><i>${String(i + 1).padStart(2, '0')}</i>${t}</b><span>${d}</span></div>
+    </a>`).join('');
+  document.getElementById('chips').innerHTML = (CHIPS.includes(name) ? CHIPS : [...CHIPS, name]).map((n) => `<button class="chip" data-name="${n}">${n}</button>`).join(' ') + ' <a class="more" href="names.html">all 63 names →</a>';
+  document.getElementById('names').innerHTML = NAMES.slice(1).map(([n, say, means, why, watch, dom]) =>
+    `<tr><td><button data-name="${n}" title="Show the pages with this name">${n}</button><em>${say}</em></td><td>${means}</td><td>${why}</td><td>${watch}</td><td>${dom}</td></tr>`).join('');
+
+  function apply() {
+    const qs = `name=${encodeURIComponent(name)}&lang=${lang}`;
+    grid.querySelectorAll('.card').forEach((c) => {
+      c.href = `${c.dataset.f}?${qs}`;
+      c.querySelector('iframe').src = `${c.dataset.f}?embed&${qs}`;
+    });
+    document.querySelectorAll('.chip[data-name]').forEach((b) => b.classList.toggle('on', b.dataset.name === name));
+    document.querySelectorAll('.chip[data-lang]').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
+  }
+  function scale() { grid.querySelectorAll('.thumb').forEach((t) => { t.firstElementChild.style.transform = `scale(${t.clientWidth / 1600})`; }); }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-name],[data-lang]'); if (!b) return;
+    if (b.dataset.name) { name = b.dataset.name; put('wg-prop-name', name); if (b.closest('table')) document.getElementById('bar').scrollIntoView({ behavior: 'smooth' }); }
+    else { lang = b.dataset.lang; put('wg-prop-lang', lang); }
+    apply();
+  });
+  addEventListener('resize', scale);
+  apply(); scale();
+})();
+</script>
+</body>
+</html>

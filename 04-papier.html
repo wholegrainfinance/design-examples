@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* 04 Papier. No picture at all: paper, ink, one very large sentence and three ledger lines.
+   The private-bank letterhead answer to the two photo references. */
+:root{--bg:#f3eee4;--fg:#191713;--muted:#6c655a;--line:#d5cdbd;--accent:#8a3a22;--display:'Instrument Serif',Georgia,serif;--body:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+.hero{background:var(--bg);color:var(--fg);display:flex;flex-direction:column;padding:0 clamp(20px,4vw,56px)}
+.grain{opacity:.5;mix-blend-mode:multiply}
+.nav{position:static;padding:24px 0;border-bottom:1px solid var(--fg)}
+.mark{font-family:var(--display);font-size:29px;line-height:1}
+.nav .btn{border:1px solid var(--fg);padding:10px 18px}
+.nav .btn:hover{background:var(--fg);color:var(--bg)}
+.meta{display:flex;justify-content:space-between;gap:20px;padding-top:16px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:2vh 0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(58px,10.4vw,188px);line-height:.9;letter-spacing:-.025em}
+h1 em{font-style:italic;color:var(--accent)}
+.ledger{margin-top:clamp(28px,5vh,60px);font-family:var(--mono);font-size:clamp(12px,1.02vw,15px);font-variant-numeric:tabular-nums;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:8.5em 10.5em 1fr 13em 6em;gap:1.5em;padding:13px 0;border-bottom:1px solid var(--line);opacity:0;animation:in .7s ease forwards}
+.row:nth-child(2){animation-delay:.25s}.row:nth-child(3){animation-delay:.5s}
+.row .amt{text-align:right}
+.row .src{text-align:right;color:var(--accent)}
+.row .dim{color:var(--muted)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.base{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;padding:0 0 clamp(60px,8vh,84px);flex-wrap:wrap}
+.sub{font-size:17px;line-height:1.55;max-width:29em;color:#3a352d}
+.go{font-family:var(--display);font-size:clamp(24px,2.3vw,36px);border-bottom:1px solid currentColor;padding-bottom:4px;white-space:nowrap}
+.go:hover{color:var(--accent)}
+@media(max-width:900px){.row{grid-template-columns:7em 1fr 9.5em}.row .ent,.row .src{display:none}}
+@media(prefers-reduced-motion:reduce){.row{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="grain"></div>
+  <nav class="nav">
+    <a class="mark" href="#"><span data-brand>Wholegrain</span></a>
+    <div class="links">
+      <a href="#" data-en="Platform">Plattform</a>
+      <a href="#">Open Source</a>
+      <a href="#">Login</a>
+      <a class="btn" href="#"><span data-en="Get in touch">Kontakt</span> <span class="arr">→</span></a>
+    </div>
+  </nav>
+  <div class="meta">
+    <span data-en="Investment controlling for self-managed wealth">Investment Controlling für selbstverwaltetes Vermögen</span>
+    <span data-en="For family offices and holdings">Für Family Offices und Holdings</span>
+  </div>
+
+  <div class="mid">
+    <h1 data-en="Every number<br>has a <em>source.</em>">Jede Zahl hat<br>einen <em>Beleg.</em></h1>
+    <div class="ledger" aria-hidden="true">
+      <div class="row"><span class="dim">14.03.2026</span><span data-en="Capital call">Kapitalabruf</span><span class="ent dim" data-en="Fund IV">Fonds IV</span><span class="amt">− 250.000,00 EUR</span><span class="src" data-en="Source ↗">Beleg ↗</span></div>
+      <div class="row"><span class="dim">30.06.2026</span><span data-en="Distribution">Ausschüttung</span><span class="ent dim" data-en="Holding North">Beteiligung Nord</span><span class="amt">+ 84.300,00 EUR</span><span class="src" data-en="Source ↗">Beleg ↗</span></div>
+      <div class="row"><span class="dim">31.12.2026</span><span data-en="Valuation">Bewertung</span><span class="ent dim" data-en="Fund IV">Fonds IV</span><span class="amt">1.912.400,00 EUR</span><span class="src" data-en="Source ↗">Beleg ↗</span></div>
+    </div>
+  </div>
+
+  <div class="base">
+    <p class="sub" data-en="<span data-brand></span> keeps the ledger of your wealth, and every entry leads back to the document it came from. Kept by one controller who knows your structure."><span data-brand></span> führt das Hauptbuch Ihres Vermögens, und jeder Eintrag führt zurück zu seinem Dokument. Geführt von einem Controller, der Ihre Struktur kennt.</p>
+    <a class="go" href="#more"><span data-en="Book a conversation">Gespräch vereinbaren</span> →</a>
+  </div>
+</section>
+
+<section id="more" data-below></section>
+<script src="shared.js"></script>
+</body>
+</html>

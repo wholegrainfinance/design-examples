@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feld</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* 01 Feld. A grain field at the last light. Keeps the grain story,
+   layout after the LIQID reference: copy low on the left, two quiet links at the foot. */
+:root{--bg:#f5efe3;--fg:#221a11;--muted:#6f6352;--line:#d9cdb8;--display:'EB Garamond',Georgia,serif;--body:'Inter',system-ui,sans-serif}
+.hero{color:#fff;background:#1d1a22}
+.hero .shade{background:linear-gradient(90deg,rgba(12,9,6,.5),rgba(12,9,6,0) 62%),linear-gradient(0deg,rgba(8,6,4,.55),rgba(8,6,4,0) 34%),linear-gradient(180deg,rgba(8,8,16,.4),rgba(8,8,16,0) 22%)}
+#fg{position:absolute;inset:0;width:100%;height:100%;z-index:-2;filter:blur(9px);pointer-events:none}
+.mark{font-family:var(--display);font-size:25px;font-weight:500;letter-spacing:.005em;text-transform:lowercase}
+.nav .btn{background:rgba(255,255,255,.16);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nav .btn:hover{background:rgba(255,255,255,.26)}
+.copy{position:absolute;left:clamp(22px,11.5vw,230px);bottom:clamp(120px,24vh,260px);max-width:700px}
+.kicker{font-size:13.5px;letter-spacing:.02em;opacity:.85;margin-bottom:20px}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(42px,5.4vw,82px);line-height:1.02;letter-spacing:-.012em;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.sub{margin-top:24px;font-size:17px;line-height:1.5;opacity:.92;max-width:30em}
+.foot{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;font-size:15.5px;font-weight:500}
+.foot a{padding:4px 18px}
+.foot a+a{border-left:1px solid rgba(255,255,255,.35)}
+</style>
+</head>
+<body>
+<section class="hero">
+  <canvas class="art" id="art"></canvas>
+  <canvas id="fg"></canvas>
+  <div class="shade"></div>
+  <div class="grain"></div>
+
+  <nav class="nav">
+    <a class="mark" href="#"><span data-brand>Wholegrain</span></a>
+    <div class="links">
+      <a href="#" data-en="Platform">Plattform</a>
+      <a href="#">Open Source</a>
+      <a href="#">Login</a>
+      <a class="btn" href="#"><span data-en="Get in touch">Kontakt</span> <span class="arr">→</span></a>
+    </div>
+  </nav>
+
+  <div class="copy">
+    <p class="kicker" data-en="For family offices and holdings">Für Family Offices und Holdings</p>
+    <h1 data-en="The whole picture<br>of your wealth.">Das ganze Bild<br>Ihres Vermögens.</h1>
+    <p class="sub" data-en="Investment controlling for wealth you manage yourself.">Investment Controlling für Vermögen, das Sie selbst führen.</p>
+  </div>
+
+  <div class="foot">
+    <a href="#more" data-en="How it works">So funktioniert es</a>
+    <a href="#" data-en="Book a conversation">Gespräch vereinbaren</a>
+  </div>
+</section>
+
+<section id="more" data-below></section>
+
+<script>
+(() => {
+  const cv = document.getElementById('art'), fg = document.getElementById('fg');
+  const rng = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const mix = (a, b, t) => a + (b - a) * t;
+  const col = (a, b, t, al = 1) => `rgba(${mix(a[0], b[0], t) | 0},${mix(a[1], b[1], t) | 0},${mix(a[2], b[2], t) | 0},${al})`;
+
+  function stalk(x, bx, by, h, lean, w, c, ec, awns) {
+    const tx = bx + lean, ty = by - h;
+    x.strokeStyle = c; x.lineWidth = w; x.lineCap = 'round';
+    x.beginPath(); x.moveTo(bx, by); x.quadraticCurveTo(bx + lean * .15, by - h * .6, tx, ty); x.stroke();
+    const L = h * .17, a = Math.atan2(lean * .85, h * .4);
+    x.save(); x.translate(tx, ty); x.rotate(a);
+    x.fillStyle = ec; x.beginPath(); x.ellipse(0, -L * .45, Math.max(.6, L * .1), L * .55, 0, 0, 6.3); x.fill();
+    if (awns) {
+      x.strokeStyle = ec; x.lineWidth = Math.max(.4, w * .35);
+      for (let k = -2; k <= 2; k++) { x.beginPath(); x.moveTo(k * L * .05, -L * .5); x.lineTo(k * L * .2, -L * 1.7); x.stroke(); }
+    }
+    x.restore();
+  }
+
+  function draw() {
+    const d = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight;
+    for (const c of [cv, fg]) { c.width = W * d; c.height = H * d; }
+    const x = cv.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0);
+    const r = rng(11), hy = H * .57, sx = W * .7, sy = hy - H * .03;
+
+    // sky
+    let g = x.createLinearGradient(0, 0, 0, hy);
+    g.addColorStop(0, '#1b2036'); g.addColorStop(.34, '#453f63'); g.addColorStop(.6, '#96647a');
+    g.addColorStop(.82, '#e09861'); g.addColorStop(1, '#f8d898');
+    x.fillStyle = g; x.fillRect(0, 0, W, hy + 2);
+
+    // thin cloud bands, lit from below
+    for (let i = 0; i < 9; i++) {
+      const cx = r() * W, cy = hy * (.38 + r() * .5), rw = W * (.1 + r() * .22), rh = H * (.006 + r() * .012);
+      x.save(); x.translate(cx, cy); x.scale(rw / rh, 1);
+      g = x.createRadialGradient(0, 0, 0, 0, 0, rh);
+      const warm = cy / hy;
+      g.addColorStop(0, `rgba(${255},${mix(150, 205, warm) | 0},${mix(150, 140, warm) | 0},${.34})`); g.addColorStop(1, 'rgba(255,170,130,0)');
+      x.fillStyle = g; x.beginPath(); x.arc(0, 0, rh, 0, 6.3); x.fill(); x.restore();
+    }
+
+    // sun
+    g = x.createRadialGradient(sx, sy, 0, sx, sy, W * .5);
+    g.addColorStop(0, 'rgba(255,246,214,1)'); g.addColorStop(.035, 'rgba(255,226,160,.9)');
+    g.addColorStop(.12, 'rgba(250,180,104,.42)'); g.addColorStop(.4, 'rgba(240,150,90,.12)'); g.addColorStop(1, 'rgba(240,150,90,0)');
+    x.fillStyle = g; x.fillRect(0, 0, W, hy + 2);
+
+    // far hills and a line of trees
+    const hill = (base, amp, f, ph, c) => {
+      x.fillStyle = c; x.beginPath(); x.moveTo(0, hy + 2);
+      for (let px = 0; px <= W; px += 4) { const u = px / W; x.lineTo(px, base - amp * (Math.sin(u * f + ph) * .6 + Math.sin(u * f * 2.3 + ph * 2) * .3 + Math.sin(u * f * 5.1 + ph) * .1 + .9)); }
+      x.lineTo(W, hy + 2); x.fill();
+    };
+    hill(hy, H * .028, 5.5, 1.2, 'rgba(150,104,108,.75)');
+    hill(hy, H * .014, 9, 4.1, 'rgba(120,80,74,.9)');
+    for (let px = -10; px < W + 10; px += 3 + r() * 9) {
+      if (Math.sin(px * .006) + Math.sin(px * .017 + 2) < .35) continue;
+      const th = H * (.008 + r() * .02); x.fillStyle = 'rgba(70,44,40,.85)';
+      x.beginPath(); x.ellipse(px, hy - th * .55, th * .5, th * .7, 0, 0, 6.3); x.fill();
+    }
+
+    // ground
+    g = x.createLinearGradient(0, hy, 0, H);
+    g.addColorStop(0, '#e2ab5a'); g.addColorStop(.18, '#b87a2e'); g.addColorStop(.55, '#5c3a16'); g.addColorStop(1, '#170e06');
+    x.fillStyle = g; x.fillRect(0, hy, W, H - hy);
+
+    // the field, far rows first
+    const FAR = [236, 190, 110], MID = [172, 112, 42], NEAR = [30, 19, 8], LIT = [255, 226, 156];
+    const R = 68;
+    for (let i = 0; i < R; i++) {
+      const t = i / (R - 1), p = Math.pow(t, 2.3);
+      const y = hy + (H - hy) * p * 1.2 + 1.5, h = H * .012 + H * .34 * p, sp = 1.8 + 38 * p, w = .5 + 2.6 * p;
+      for (let bx = -60; bx < W + 60; bx += sp * (.35 + r() * 1.3)) {
+        const lit = Math.max(0, 1 - Math.abs(bx - sx) / (W * .42));
+        const base = p < .3 ? col(FAR, MID, p / .3) : col(MID, NEAR, Math.min(1, (p - .3) / .5));
+        const ear = p < .3 ? col(FAR, LIT, .35 + lit * .5) : col(MID, LIT, Math.max(0, .75 - p * .9) + lit * .35 * (1 - p));
+        stalk(x, bx, y + r() * 4 * p, h * (.75 + r() * .5), (r() - .32) * h * .5, w, base, p > .78 ? col(NEAR, MID, .5 + lit * .5) : ear, p > .12);
+      }
+    }
+
+    // haze on the horizon and a little flare
+    x.globalCompositeOperation = 'screen';
+    g = x.createLinearGradient(0, hy - H * .05, 0, hy + H * .13);
+    g.addColorStop(0, 'rgba(255,205,140,0)'); g.addColorStop(.3, 'rgba(255,205,140,.4)'); g.addColorStop(1, 'rgba(255,190,120,0)');
+    x.fillStyle = g; x.fillRect(0, hy - H * .05, W, H * .18);
+    g = x.createRadialGradient(sx, sy, 0, sx, sy, W * .3);
+    g.addColorStop(0, 'rgba(255,225,165,.5)'); g.addColorStop(1, 'rgba(255,200,130,0)');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.globalCompositeOperation = 'source-over';
+
+    // out-of-focus stalks close to the lens
+    const f = fg.getContext('2d'); f.setTransform(d, 0, 0, d, 0, 0); f.clearRect(0, 0, W, H);
+    const r2 = rng(5);
+    for (let i = 0; i < 20; i++) {
+      const left = i < 12, bx = left ? W * (-.03 + r2() * .2) : W * (.86 + r2() * .17);
+      const h = H * (.42 + r2() * .5), lean = (left ? 1 : -1) * h * (.03 + r2() * .16);
+      stalk(f, bx, H + 30, h, lean, 5 + r2() * 5, 'rgba(14,9,5,.96)', i % 3 ? 'rgba(16,10,5,.96)' : 'rgba(92,56,22,.9)', true);
+    }
+  }
+
+  draw();
+  let to; addEventListener('resize', () => { clearTimeout(to); to = setTimeout(draw, 120); });
+})();
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

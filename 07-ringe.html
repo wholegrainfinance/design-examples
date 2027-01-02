@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ringe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* 07 Ringe. The cross-section of a tree: one ring per year, none of them lost.
+   Light page, the picture is a drawing, not a photograph. */
+:root{--bg:#f2eadb;--fg:#2b2117;--muted:#786a58;--line:#dccfb9;--display:'Fraunces',Georgia,serif;--body:'Inter',system-ui,sans-serif;--display-w:300}
+.hero{color:var(--fg);background:#efe5d3}
+.hero .shade{background:linear-gradient(90deg,#efe5d3 18%,rgba(239,229,211,0) 60%)}
+.grain{opacity:.3;mix-blend-mode:multiply}
+.mark{font-family:var(--display);font-size:25px;font-weight:400;letter-spacing:-.01em}
+.nav .btn{background:var(--fg);color:#f2eadb}
+.copy{position:absolute;left:clamp(22px,10vw,200px);top:50%;transform:translateY(-52%);max-width:600px}
+.kicker{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#8a6a3c;margin-bottom:26px}
+h1{font-family:var(--display);font-weight:300;font-size:clamp(44px,5.6vw,90px);line-height:1;letter-spacing:-.03em}
+h1 em{font-style:italic}
+.sub{margin-top:26px;font-size:17.5px;line-height:1.58;max-width:26em;color:#54463a}
+.copy .btn{margin-top:34px;background:var(--fg);color:#f2eadb;padding:14px 22px}
+</style>
+</head>
+<body>
+<section class="hero">
+  <canvas class="art" id="art"></canvas>
+  <div class="shade"></div>
+  <div class="grain"></div>
+  <nav class="nav">
+    <a class="mark" href="#"><span data-brand>Wholegrain</span></a>
+    <div class="links">
+      <a href="#" data-en="Platform">Plattform</a>
+      <a href="#">Open Source</a>
+      <a href="#">Login</a>
+      <a class="btn" href="#"><span data-en="Get in touch">Kontakt</span> <span class="arr">→</span></a>
+    </div>
+  </nav>
+  <div class="copy">
+    <p class="kicker" data-en="Investment controlling for self-managed wealth">Investment Controlling für selbstverwaltetes Vermögen</p>
+    <h1 data-en="Wealth grows<br><em>ring by ring.</em>">Vermögen wächst<br><em>Ring für Ring.</em></h1>
+    <p class="sub" data-en="Every year leaves its mark. <span data-brand></span> keeps each one on record, so the whole can be read at any time.">Jedes Jahr hinterlässt seine Spur. <span data-brand></span> hält jede fest, damit sich das Ganze jederzeit lesen lässt.</p>
+    <a class="btn" href="#more"><span data-en="Book a conversation">Gespräch vereinbaren</span> <span class="arr">→</span></a>
+  </div>
+</section>
+<section id="more" data-below></section>
+<script>
+(() => {
+  const cv = document.getElementById('art');
+  const rng = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  function draw() {
+    const d = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight;
+    cv.width = W * d; cv.height = H * d;
+    const x = cv.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0);
+    const r = rng(8), wide = W > 760, cx = wide ? W * .74 : W * .6, cy = wide ? H * .54 : H * .8, R = Math.max(W, H) * (wide ? .46 : .5);
+    let g = x.createRadialGradient(cx, cy, 0, cx, cy, R);
+    g.addColorStop(0, '#e9d3ac'); g.addColorStop(.6, '#ecdcc0'); g.addColorStop(1, '#efe5d3');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const ph = [r() * 6.3, r() * 6.3, r() * 6.3, r() * 6.3];
+    let rad = 3;
+    for (let i = 0; rad < R; i++) {
+      rad += 3.5 + r() * 9 * (1 + i * .012);
+      const drift = i * .045, wob = rad * (.035 + i * .0006), dark = r() < .16;
+      x.beginPath();
+      for (let k = 0; k <= 240; k++) {
+        const a = k / 240 * Math.PI * 2;
+        const s = Math.sin(a * 2 + ph[0] + drift) * .5 + Math.sin(a * 3 + ph[1] - drift * .6) * .28 + Math.sin(a * 5 + ph[2]) * .14 + Math.sin(a * 11 + ph[3] + i) * .04;
+        const rr = rad + wob * s;
+        k ? x.lineTo(cx + Math.cos(a) * rr * 1.06, cy + Math.sin(a) * rr) : x.moveTo(cx + rr * 1.06, cy);
+      }
+      const fade = Math.max(0, 1 - Math.pow(rad / R, 3));
+      x.strokeStyle = `rgba(${dark ? '112,66,26' : '150,98,46'},${(dark ? .75 : .42) * fade})`; x.lineWidth = dark ? 1.8 + r() * 1.6 : .8 + r() * .8; x.stroke();
+    }
+    // the pith, and one drying crack running outwards
+    x.fillStyle = '#6a3e18'; x.beginPath(); x.arc(cx, cy, 3.5, 0, 6.3); x.fill();
+    x.strokeStyle = 'rgba(88,50,20,.55)'; x.lineWidth = 1.4; x.beginPath(); x.moveTo(cx, cy);
+    let px = cx, py = cy; const ang = -2.3;
+    for (let k = 0; k < 60; k++) { px += Math.cos(ang) * R * .011 + (r() - .5) * 3; py += Math.sin(ang) * R * .011 + (r() - .5) * 3; x.lineTo(px, py); }
+    x.stroke();
+  }
+  draw();
+  let to; addEventListener('resize', () => { clearTimeout(to); to = setTimeout(draw, 120); });
+})();
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

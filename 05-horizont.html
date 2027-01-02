@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horizont</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* 05 Horizont. Open water just after sunrise, the light path moving slowly.
+   The quietest of the set: everything centred, almost nothing on the page. */
+:root{--bg:#f2f0eb;--fg:#14252e;--muted:#5b6a72;--line:#d5d6d2;--display:'Cormorant Garamond',Georgia,serif;--body:'Inter',system-ui,sans-serif;--display-w:500}
+.hero{color:var(--fg);background:#d3dde3;text-align:center}
+.grain{opacity:.16}
+.mark{font-family:var(--display);font-size:22px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;margin-right:-.34em}
+.nav .btn{border:1px solid rgba(20,37,46,.55)}
+.nav .btn:hover{background:var(--fg);color:#f2f0eb}
+.copy{position:absolute;left:0;right:0;top:clamp(120px,19vh,210px);padding:0 22px}
+.kicker{font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;color:#3c505b;margin-bottom:26px}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(46px,6.3vw,104px);line-height:1;letter-spacing:-.015em}
+h1 em{font-style:italic;font-weight:400}
+.sub{margin:24px auto 0;font-size:17.5px;line-height:1.55;max-width:31em;color:#2c414c}
+.foot{position:absolute;left:0;right:0;bottom:40px;display:flex;justify-content:center;color:#fff}
+.foot .btn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:14px 24px}
+.foot .btn:hover{background:#fff;color:var(--fg)}
+</style>
+</head>
+<body>
+<section class="hero">
+  <canvas class="art" id="art"></canvas>
+  <div class="grain"></div>
+
+  <nav class="nav">
+    <a class="mark" href="#"><span data-brand>Wholegrain</span></a>
+    <div class="links">
+      <a href="#" data-en="Platform">Plattform</a>
+      <a href="#">Open Source</a>
+      <a href="#">Login</a>
+      <a class="btn" href="#" data-en="Get in touch">Kontakt</a>
+    </div>
+  </nav>
+
+  <div class="copy">
+    <p class="kicker" data-en="Investment controlling for self-managed wealth">Investment Controlling für selbstverwaltetes Vermögen</p>
+    <h1 data-en="Clarity is<br><em>an asset.</em>">Klarheit ist<br><em>ein Vermögenswert.</em></h1>
+    <p class="sub" data-en="One ledger for everything you own, kept by a controller who knows your structure.">Ein Hauptbuch für alles, was Ihnen gehört, geführt von einem Controller, der Ihre Struktur kennt.</p>
+  </div>
+
+  <div class="foot">
+    <a class="btn" href="#more"><span data-en="Book a conversation">Gespräch vereinbaren</span> <span class="arr">→</span></a>
+  </div>
+</section>
+
+<section id="more" data-below></section>
+
+<script>
+(() => {
+  const cv = document.getElementById('art'), x = cv.getContext('2d'), bg = document.createElement('canvas');
+  const rng = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  let W, H, d, hy, sx, sy, glints = [], waves = [];
+
+  function setup() {
+    d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = bg.width = W * d; cv.height = bg.height = H * d;
+    hy = H * .66; sx = W * .5; sy = hy - H * .034;
+    const b = bg.getContext('2d'); b.setTransform(d, 0, 0, d, 0, 0);
+
+    // sky
+    let g = b.createLinearGradient(0, 0, 0, hy);
+    g.addColorStop(0, '#c3d3dd'); g.addColorStop(.45, '#dde3e3'); g.addColorStop(.8, '#f3e0cd'); g.addColorStop(1, '#f8cfa8');
+    b.fillStyle = g; b.fillRect(0, 0, W, hy + 1);
+    g = b.createRadialGradient(sx, sy, 0, sx, sy, W * .42);
+    g.addColorStop(0, 'rgba(255,250,236,1)'); g.addColorStop(.03, 'rgba(255,244,214,.95)'); g.addColorStop(.1, 'rgba(255,224,178,.55)');
+    g.addColorStop(.4, 'rgba(255,214,170,.14)'); g.addColorStop(1, 'rgba(255,214,170,0)');
+    b.fillStyle = g; b.fillRect(0, 0, W, hy + 1);
+    b.fillStyle = '#fffdf4'; b.beginPath(); b.arc(sx, sy, H * .017, 0, 6.3); b.fill();
+
+    // a far shore, barely there
+    const r = rng(9);
+    b.fillStyle = 'rgba(126,134,150,.5)'; b.beginPath(); b.moveTo(0, hy + 1);
+    for (let px = 0; px <= W * .34; px += 6) b.lineTo(px, hy - H * .012 * (1 - px / (W * .34)) * (.6 + .4 * Math.sin(px * .02) + r() * .15));
+    b.lineTo(W * .34, hy + 1); b.fill();
+
+    // water
+    g = b.createLinearGradient(0, hy, 0, H);
+    g.addColorStop(0, '#d9b79c'); g.addColorStop(.06, '#a9a8a6'); g.addColorStop(.3, '#6c8997'); g.addColorStop(1, '#1f3743');
+    b.fillStyle = g; b.fillRect(0, hy, W, H - hy);
+    g = b.createLinearGradient(0, hy - 2, 0, hy + 3); g.addColorStop(0, 'rgba(255,240,215,0)'); g.addColorStop(.5, 'rgba(255,240,215,.75)'); g.addColorStop(1, 'rgba(255,240,215,0)');
+    b.fillStyle = g; b.fillRect(0, hy - 2, W, 5);
+
+    // moving parts: ripples across the water and glints in the light path
+    waves = []; glints = [];
+    for (let i = 0; i < 260; i++) { const t = Math.pow(r(), 1.7); waves.push({ t, x: r() * W, w: (12 + r() * 60) * (.25 + t * 2.2), sp: (4 + r() * 10) * (.2 + t), ph: r() * 6.3, a: .05 + r() * .09 }); }
+    for (let i = 0; i < 520; i++) { const t = Math.pow(r(), 2.1); glints.push({ t, o: (r() - .5) * 2, w: (5 + r() * 26) * (.3 + t * 2.4), ph: r() * 6.3, sp: .5 + r() * 1.7 }); }
+  }
+
+  function frame(ms) {
+    const T = ms / 1000;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(bg, 0, 0); x.setTransform(d, 0, 0, d, 0, 0);
+    x.lineCap = 'round';
+    for (const w of waves) {
+      const y = hy + 3 + (H - hy) * w.t, px = ((w.x + T * w.sp) % (W + 200)) - 100;
+      x.strokeStyle = `rgba(232,240,244,${w.a * (.6 + .4 * Math.sin(T * .6 + w.ph))})`; x.lineWidth = .6 + w.t * 1.6;
+      x.beginPath(); x.moveTo(px, y); x.lineTo(px + w.w, y); x.stroke();
+    }
+    for (const g of glints) {
+      const y = hy + 2 + (H - hy) * g.t, half = W * (.012 + g.t * .13), px = sx + g.o * half;
+      const fl = Math.max(0, Math.sin(T * g.sp + g.ph)), a = fl * fl * (1 - Math.abs(g.o) * .75) * (.95 - g.t * .35);
+      if (a < .02) continue;
+      x.strokeStyle = `rgba(255,${238 - g.t * 10 | 0},${205 - g.t * 20 | 0},${a})`; x.lineWidth = .8 + g.t * 2.4;
+      x.beginPath(); x.moveTo(px - g.w / 2, y); x.lineTo(px + g.w / 2, y); x.stroke();
+    }
+    if (!still) requestAnimationFrame(frame);
+  }
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setup(); requestAnimationFrame(frame);
+  let to; addEventListener('resize', () => { clearTimeout(to); to = setTimeout(() => { setup(); if (still) frame(0); }, 120); });
+})();
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

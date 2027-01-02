@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sternbild</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* 06 Sternbild. A night sky in which a few stars join up into a structure:
+   holding, funds, companies, accounts. The only one that hints at the product. */
+:root{--bg:#0a0e1c;--fg:#eef1f8;--muted:#98a2ba;--line:#232a40;--display:'Newsreader',Georgia,serif;--body:'Inter',system-ui,sans-serif;--display-w:300}
+.hero{color:#fff;background:#060914}
+.hero .shade{background:linear-gradient(90deg,rgba(5,7,16,.6),rgba(5,7,16,0) 55%)}
+.grain{opacity:.12}
+.mark{font-family:var(--display);font-size:25px;font-weight:400;letter-spacing:-.005em}
+.nav .btn{border:1px solid rgba(255,255,255,.4)}
+.nav .btn:hover{background:#fff;color:#0a0e1c}
+.copy{position:absolute;left:clamp(22px,11vw,220px);top:50%;transform:translateY(-52%);max-width:620px}
+.kicker{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:#aab5d2;margin-bottom:26px}
+h1{font-family:var(--display);font-weight:300;font-size:clamp(46px,5.7vw,92px);line-height:1;letter-spacing:-.025em}
+h1 em{font-style:italic}
+.sub{margin-top:26px;font-size:17.5px;line-height:1.6;max-width:27em;color:#c3cbe0}
+.copy .btn{margin-top:34px;background:#fff;color:#0a0e1c;padding:14px 22px}
+.lb{position:absolute;z-index:1;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#b9c4e2;opacity:0;transition:opacity 1.6s ease;white-space:nowrap;transform:translate(14px,-50%);pointer-events:none}
+.lb.on{opacity:.82}
+@media(max-width:760px){.copy{top:22%;transform:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <canvas class="art" id="art"></canvas>
+  <div class="shade"></div>
+  <div class="grain"></div>
+  <span class="lb" data-n="0">Holding</span>
+  <span class="lb" data-n="2" data-en="Funds">Fonds</span>
+  <span class="lb" data-n="4" data-en="Companies">Beteiligungen</span>
+  <span class="lb" data-n="6" data-en="Accounts">Konten</span>
+  <span class="lb" data-n="8" data-en="Real estate">Immobilien</span>
+
+  <nav class="nav">
+    <a class="mark" href="#"><span data-brand>Wholegrain</span></a>
+    <div class="links">
+      <a href="#" data-en="Platform">Plattform</a>
+      <a href="#">Open Source</a>
+      <a href="#">Login</a>
+      <a class="btn" href="#"><span data-en="Get in touch">Kontakt</span> <span class="arr">→</span></a>
+    </div>
+  </nav>
+
+  <div class="copy">
+    <p class="kicker" data-en="Investment controlling for self-managed wealth">Investment Controlling für selbstverwaltetes Vermögen</p>
+    <h1 data-en="Everything<br><em>is connected.</em>">Alles hängt<br><em>zusammen.</em></h1>
+    <p class="sub" data-en="Holding, funds, companies, accounts: <span data-brand></span> brings them into one structure and one ledger.">Holding, Fonds, Beteiligungen, Konten: <span data-brand></span> bringt sie in eine Struktur und ein Hauptbuch.</p>
+    <a class="btn" href="#more"><span data-en="Book a conversation">Gespräch vereinbaren</span> <span class="arr">→</span></a>
+  </div>
+</section>
+
+<section id="more" data-below></section>
+
+<script>
+(() => {
+  const cv = document.getElementById('art'), x = cv.getContext('2d'), bg = document.createElement('canvas');
+  const rng = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  // the constellation, in a unit box; [x, y, size]
+  const N = [[.36, .14, 3.4], [.60, .05, 1.8], [.72, .30, 2.6], [.90, .16, 1.6], [.44, .46, 2.6], [.16, .40, 1.7], [.80, .62, 2.3], [.60, .78, 1.6], [.28, .78, 2.2], [.06, .66, 1.5], [.98, .80, 1.5]];
+  const E = [[0, 1], [0, 2], [0, 4], [0, 5], [2, 3], [2, 6], [4, 8], [4, 7], [6, 7], [6, 10], [8, 9], [5, 9]];
+  const labels = [...document.querySelectorAll('.lb')];
+  let W, H, d, P = [], tw = [], t0 = null;
+
+  function setup() {
+    d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = bg.width = W * d; cv.height = bg.height = H * d;
+    const b = bg.getContext('2d'); b.setTransform(d, 0, 0, d, 0, 0);
+    let g = b.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#04060f'); g.addColorStop(.55, '#0a1228'); g.addColorStop(.86, '#16254a'); g.addColorStop(1, '#2a3966');
+    b.fillStyle = g; b.fillRect(0, 0, W, H);
+    // a faint band of light across the sky
+    b.save(); b.translate(W * .62, H * .42); b.rotate(-.5); b.scale(1, .2);
+    g = b.createRadialGradient(0, 0, 0, 0, 0, W * .65); g.addColorStop(0, 'rgba(120,140,210,.2)'); g.addColorStop(1, 'rgba(120,140,210,0)');
+    b.fillStyle = g; b.beginPath(); b.arc(0, 0, W * .65, 0, 6.3); b.fill(); b.restore();
+    const r = rng(17); tw = [];
+    const count = Math.round(W * H / 1700);
+    for (let i = 0; i < count; i++) {
+      const sx = r() * W, sy = Math.pow(r(), 1.25) * H, s = r() < .06 ? 1.5 : r() < .3 ? 1 : .6, a = .2 + r() * .7;
+      if (r() < .09) { tw.push({ x: sx, y: sy, s: s + .3, ph: r() * 6.3, sp: .4 + r() * 1.3 }); continue; }
+      b.fillStyle = `rgba(${215 + r() * 40 | 0},${222 + r() * 30 | 0},255,${a})`; b.beginPath(); b.arc(sx, sy, s, 0, 6.3); b.fill();
+    }
+    // a low dark horizon
+    b.fillStyle = '#04060d'; b.beginPath(); b.moveTo(0, H);
+    for (let px = 0; px <= W; px += 5) b.lineTo(px, H - H * .035 - H * .03 * (Math.sin(px * .0031 + 1) * .6 + Math.sin(px * .0093) * .3 + Math.sin(px * .031) * .08));
+    b.lineTo(W, H); b.fill();
+
+    // where the constellation sits: right of the copy on wide screens, below it on narrow ones
+    const wide = W > 760, bx = wide ? W * .53 : W * .08, by = wide ? H * .17 : H * .56, bw = wide ? W * .4 : W * .84, bh = wide ? H * .64 : H * .36;
+    P = N.map(([u, v, s]) => [bx + u * bw, by + v * bh, s]);
+    labels.forEach((l) => { const p = P[+l.dataset.n]; l.style.left = p[0] + 'px'; l.style.top = p[1] + 'px'; });
+  }
+
+  function frame(ms) {
+    if (t0 === null) t0 = ms;
+    const T = ms / 1000, age = still ? 99 : (ms - t0) / 1000;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(bg, 0, 0); x.setTransform(d, 0, 0, d, 0, 0);
+    for (const s of tw) { x.fillStyle = `rgba(235,240,255,${.25 + .7 * Math.pow(.5 + .5 * Math.sin(T * s.sp + s.ph), 2)})`; x.beginPath(); x.arc(s.x, s.y, s.s, 0, 6.3); x.fill(); }
+    // lines draw themselves one after the other
+    x.lineWidth = .9;
+    E.forEach(([a, b], i) => {
+      const k = Math.max(0, Math.min(1, (age - .6 - i * .28) / 1.1)); if (!k) return;
+      const e = 1 - Math.pow(1 - k, 3), A = P[a], B = P[b];
+      x.strokeStyle = 'rgba(190,206,255,.42)'; x.beginPath(); x.moveTo(A[0], A[1]); x.lineTo(A[0] + (B[0] - A[0]) * e, A[1] + (B[1] - A[1]) * e); x.stroke();
+    });
+    P.forEach(([px, py, s], i) => {
+      const k = Math.max(0, Math.min(1, (age - .2 - i * .22) / 1)), pulse = 1 + .12 * Math.sin(T * 1.1 + i);
+      const g = x.createRadialGradient(px, py, 0, px, py, s * 9 * pulse);
+      g.addColorStop(0, `rgba(214,226,255,${.5 * k})`); g.addColorStop(1, 'rgba(214,226,255,0)');
+      x.fillStyle = g; x.beginPath(); x.arc(px, py, s * 9 * pulse, 0, 6.3); x.fill();
+      x.fillStyle = `rgba(255,255,255,${.35 + .65 * k})`; x.beginPath(); x.arc(px, py, s, 0, 6.3); x.fill();
+    });
+    labels.forEach((l, i) => { if (age > 2.2 + i * .5) l.classList.add('on'); });
+    if (!still) requestAnimationFrame(frame);
+  }
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setup(); requestAnimationFrame(frame);
+  let to; addEventListener('resize', () => { clearTimeout(to); to = setTimeout(() => { setup(); if (still) frame(0); }, 120); });
+})();
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

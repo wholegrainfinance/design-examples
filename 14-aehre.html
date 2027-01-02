@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ähre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* 14 Ähre. The existing mark as the only picture: very large, in ink, rising from the lower right. Copy sits low on the left. */
+:root{--bg:#ffffff;--fg:#161616;--muted:#5f5f5f;--line:#e6e3dc;--display:'EB Garamond',Georgia,serif;--body:'Source Serif 4',Georgia,serif;--display-w:500;--display-ls:-.02em}
+.hero{background:var(--bg);color:var(--fg)}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:500;font-size:23px;line-height:1;letter-spacing:-.025em;text-transform:lowercase;white-space:nowrap}
+.mark svg{width:26px;height:28px;flex:none}
+.nav .btn{border:1px solid var(--fg)}
+.nav .btn:hover{background:var(--fg);color:var(--bg)}
+h1{font-family:var(--display);font-weight:500;letter-spacing:-.03em;line-height:.98}
+.sub{font-size:clamp(17px,1.3vw,20px);line-height:1.55;color:#3d3d3d;max-width:29em}
+.cta{background:var(--fg);color:var(--bg);padding:15px 24px;font-size:16px}
+.stalk{position:absolute;right:clamp(-40px,2vw,60px);bottom:-3svh;height:88svh;width:calc(88svh*.94);z-index:-1;transform-origin:0 100%;animation:sway 11s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-.9deg)}to{transform:rotate(1.1deg)}}
+.copy{position:absolute;left:clamp(22px,6vw,110px);bottom:clamp(64px,13vh,150px);max-width:min(760px,58vw)}
+h1{font-size:clamp(48px,6.6vw,112px)}
+.sub{margin-top:26px}
+.cta{margin-top:32px}
+@media(max-width:760px){.stalk{height:62svh;width:calc(62svh*.94);right:-60px;bottom:auto;top:8svh;opacity:.12}.copy{max-width:none;right:22px}}
+@media(prefers-reduced-motion:reduce){.stalk{animation:none}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><symbol id="wg" viewBox="-1 -1 95 101"><path fill="currentColor" d="M83.78 33.47C83.64 33.29 83.85 33.27 83.12 33.02C82.40 32.78 80.62 32.21 79.44 32.01C78.25 31.81 76.93 31.79 76.00 31.81C75.07 31.84 74.70 31.92 73.88 32.15C73.05 32.39 71.78 32.89 71.06 33.22C70.34 33.55 70.07 33.75 69.56 34.12C69.06 34.50 68.75 34.69 68.02 35.50C67.29 36.31 65.79 38.33 65.19 38.98C64.59 39.62 64.69 39.34 64.44 39.37C64.19 39.40 63.90 39.29 63.69 39.17C63.47 39.04 63.25 38.82 63.15 38.62C63.05 38.43 62.85 38.50 63.10 38.00C63.36 37.50 64.23 36.41 64.69 35.62C65.14 34.84 65.52 34.19 65.83 33.31C66.13 32.44 66.39 31.17 66.51 30.38C66.62 29.58 66.62 29.43 66.50 28.56C66.38 27.70 66.08 26.17 65.76 25.19C65.45 24.21 65.14 23.58 64.62 22.69C64.09 21.80 63.04 20.38 62.60 19.86C62.15 19.34 62.17 19.56 61.94 19.57C61.71 19.57 61.53 19.57 61.20 19.87C60.88 20.17 60.47 20.48 59.99 21.38C59.51 22.27 58.64 24.31 58.30 25.25C57.97 26.19 58.03 26.42 57.97 27.00C57.91 27.58 57.90 28.02 57.94 28.75C57.97 29.48 58.01 30.54 58.19 31.38C58.37 32.21 58.41 32.57 59.02 33.75C59.64 34.93 61.40 37.53 61.87 38.44C62.33 39.34 61.93 38.91 61.82 39.19C61.71 39.47 61.89 39.28 61.22 40.12C60.55 40.97 58.96 42.94 57.82 44.25C56.68 45.56 56.23 46.07 54.38 48.00C52.52 49.93 48.51 54.00 46.69 55.81C44.86 57.62 45.46 57.04 43.44 58.85C41.42 60.65 39.78 62.21 34.56 66.63C29.34 71.06 16.93 81.29 12.12 85.38C7.32 89.46 7.75 89.17 5.75 91.15C3.75 93.13 1.11 96.15 0.15 97.24C-0.81 98.33 0.00 97.44 0.00 97.69C-0.00 97.94 0.02 98.55 0.12 98.76C0.21 98.96 -0.31 98.91 0.56 98.94C1.44 98.97 4.49 98.97 5.38 98.94C6.26 98.91 5.18 99.42 5.85 98.76C6.52 98.09 7.59 96.75 9.38 94.94C11.16 93.12 10.99 92.97 16.56 87.88C22.14 82.79 37.55 69.18 42.81 64.41C48.07 59.64 46.02 61.40 48.12 59.27C50.23 57.14 52.67 54.80 55.43 51.62C58.20 48.45 63.01 42.18 64.71 40.24C66.41 38.30 65.01 39.90 65.62 39.99C66.24 40.08 67.36 40.60 68.38 40.79C69.39 40.98 70.67 41.10 71.69 41.12C72.71 41.15 73.76 41.02 74.50 40.93C75.24 40.84 75.44 40.80 76.12 40.58C76.81 40.36 77.86 40.00 78.62 39.60C79.39 39.20 79.84 38.97 80.69 38.17C81.53 37.37 83.13 35.50 83.68 34.81C84.23 34.13 83.95 34.29 83.96 34.06C83.98 33.84 83.92 33.64 83.78 33.47ZM92.87 19.13C92.81 18.82 92.90 18.98 92.54 18.88C92.19 18.79 91.39 18.62 90.75 18.56C90.11 18.49 89.57 18.46 88.69 18.50C87.80 18.54 86.41 18.66 85.44 18.81C84.47 18.96 83.75 19.05 82.88 19.41C82.00 19.77 81.06 20.34 80.19 20.97C79.32 21.60 78.48 22.29 77.64 23.20C76.81 24.11 75.63 25.80 75.17 26.44C74.72 27.07 74.96 26.83 74.92 27.00C74.89 27.17 74.88 27.33 74.95 27.49C75.03 27.65 75.18 27.82 75.38 27.96C75.59 28.10 75.53 28.16 76.19 28.33C76.84 28.49 78.11 28.88 79.31 28.94C80.51 28.99 82.23 28.86 83.38 28.66C84.52 28.46 85.35 28.12 86.19 27.72C87.02 27.32 87.55 27.00 88.38 26.26C89.20 25.53 90.37 24.23 91.12 23.31C91.86 22.39 92.58 21.45 92.87 20.76C93.16 20.06 92.92 19.44 92.87 19.13ZM71.50 8.22C71.32 8.22 71.14 8.30 70.95 8.44C70.76 8.58 70.79 8.42 70.36 9.06C69.92 9.71 68.83 11.30 68.34 12.31C67.85 13.32 67.62 14.31 67.42 15.12C67.23 15.94 67.20 16.51 67.19 17.19C67.17 17.86 67.17 18.35 67.34 19.19C67.51 20.02 67.74 21.12 68.23 22.19C68.72 23.25 69.84 24.90 70.28 25.56C70.73 26.23 70.69 26.05 70.88 26.19C71.07 26.33 71.25 26.41 71.44 26.41C71.62 26.41 71.80 26.33 72.00 26.19C72.20 26.05 72.18 26.17 72.62 25.56C73.07 24.96 74.15 23.50 74.65 22.56C75.15 21.62 75.40 20.68 75.61 19.94C75.81 19.20 75.87 18.88 75.88 18.12C75.88 17.38 75.86 16.38 75.66 15.44C75.47 14.50 75.21 13.57 74.70 12.50C74.19 11.43 73.07 9.68 72.63 9.00C72.19 8.32 72.23 8.54 72.05 8.41C71.86 8.28 71.68 8.21 71.50 8.22ZM90.47 0.09C90.29 0.02 89.92 -0.02 89.63 0.09C89.34 0.20 89.58 0.29 88.75 0.76C87.92 1.23 85.61 2.29 84.62 2.91C83.64 3.52 83.39 3.85 82.82 4.44C82.25 5.03 81.67 5.76 81.22 6.44C80.77 7.11 80.40 7.70 80.12 8.50C79.84 9.30 79.62 10.19 79.52 11.25C79.43 12.31 79.52 14.15 79.56 14.88C79.59 15.60 79.65 15.42 79.75 15.62C79.86 15.83 80.02 16.01 80.20 16.12C80.38 16.23 80.53 16.29 80.81 16.27C81.09 16.24 81.19 16.28 81.88 15.98C82.56 15.69 84.06 15.07 84.94 14.51C85.81 13.95 86.48 13.27 87.12 12.62C87.77 11.98 88.34 11.30 88.79 10.62C89.24 9.95 89.53 9.35 89.81 8.56C90.09 7.77 90.31 6.90 90.47 5.88C90.63 4.85 90.71 3.33 90.75 2.44C90.79 1.54 90.75 0.89 90.70 0.50C90.65 0.11 90.65 0.16 90.47 0.09Z"/></symbol></svg>
+<section class="hero">
+  <nav class="nav">
+    <a class="mark" href="#"><svg aria-hidden="true"><use href="#wg"/></svg><span><span data-brand>Wholegrain</span> finance</span></a>
+    <div class="links">
+      <a href="#" data-en="Platform">Plattform</a>
+      <a href="#">Open Source</a>
+      <a href="#">Login</a>
+      <a class="btn" href="#"><span data-en="Get in touch">Kontakt</span> <span class="arr">→</span></a>
+    </div>
+  </nav>
+
+  <svg class="stalk" aria-hidden="true"><use href="#wg"/></svg>
+  <div class="copy">
+    <h1 data-en="Wealth,<br>properly kept.">Vermögen,<br>sauber geführt.</h1>
+    <p class="sub" data-en="<span data-brand></span> keeps the ledger of your wealth: funds, companies, accounts and properties in one place, each entry with its source."><span data-brand></span> führt das Hauptbuch Ihres Vermögens: Fonds, Beteiligungen, Konten und Immobilien an einem Ort, jeder Eintrag mit Beleg.</p>
+    <a class="btn cta" href="#more"><span data-en="Book a conversation">Gespräch vereinbaren</span> <span class="arr">→</span></a>
+  </div>
+</section>
+<section id="more" data-below></section>
+<script src="shared.js"></script>
+</body>
+</html>

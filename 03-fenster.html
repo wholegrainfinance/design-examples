@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fenster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* 03 Fenster. Morning light from a window on a plaster wall, leaf shadows moving a little.
+   The calm of the LIQID living room without a stock model in it. Light page, dark type. */
+:root{--bg:#efe7da;--fg:#2a2018;--muted:#75685a;--line:#d6c9b6;--display:'Fraunces',Georgia,serif;--body:'Inter',system-ui,sans-serif;--display-w:300}
+.hero{color:var(--fg);background:#cbb9a1}
+.wall{background:radial-gradient(110% 90% at 72% 38%,#dccdb7 0%,#cdbba3 42%,#b19d84 100%)}
+.light{position:absolute;right:-3vw;top:6vh;width:min(53vw,880px);height:76vh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:18px 22px;transform:skew(-8deg,-13deg);filter:blur(3.5px);-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
+.light i{background:linear-gradient(180deg,#fff7e2,#ffefcf);box-shadow:0 0 40px rgba(255,240,205,.55)}
+.leaves{position:absolute;right:0;top:0;width:min(62vw,1000px);height:88vh;mix-blend-mode:multiply;filter:blur(5px);opacity:.62;transform-origin:100% 0;animation:sway 11s ease-in-out infinite alternate}
+.leaves.b{opacity:.34;filter:blur(10px);animation-duration:15s;animation-delay:-4s}
+@keyframes sway{from{transform:rotate(-1.2deg) translateX(-4px)}to{transform:rotate(1.4deg) translateX(6px)}}
+.floor{position:absolute;left:0;right:0;bottom:0;height:13vh;background:linear-gradient(180deg,#8a7560,#6d5b49);box-shadow:0 -1px 0 #9c8872,0 -9px 0 #c3b199,0 -10px 0 #a8957d}
+.plant{position:absolute;left:-3vw;bottom:-4vh;width:min(30vw,460px);height:112vh;filter:blur(15px);opacity:.93}
+.hero .shade{background:linear-gradient(90deg,rgba(203,185,161,.55),rgba(203,185,161,0) 52%)}
+.grain{opacity:.28;mix-blend-mode:multiply}
+.mark{font-family:var(--display);font-size:25px;font-weight:400;letter-spacing:-.01em}
+.nav .btn{background:var(--fg);color:#f4ecdf}
+.copy{position:absolute;left:clamp(22px,15vw,300px);top:50%;transform:translateY(-54%);max-width:640px}
+h1{font-family:var(--display);font-weight:300;font-size:clamp(46px,6vw,96px);line-height:.98;letter-spacing:-.03em}
+h1 em{font-style:italic}
+.sub{margin-top:28px;font-size:18px;line-height:1.55;max-width:25em;color:#4b3e31}
+.copy .btn{margin-top:34px;background:var(--fg);color:#f4ecdf;padding:14px 22px}
+.copy .txt{margin-left:22px;font-size:15px;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:3px}
+@media(prefers-reduced-motion:reduce){.leaves{animation:none}}
+@media(max-width:760px){.light{width:70vw;opacity:.8}.copy .txt{display:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="art wall">
+    <div class="light"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="leaves" id="l1" viewBox="0 0 1000 800" preserveAspectRatio="xMaxYMin slice"></svg>
+    <svg class="leaves b" id="l2" viewBox="0 0 1000 800" preserveAspectRatio="xMaxYMin slice"></svg>
+    <div class="floor"></div>
+    <svg class="plant" id="pl" viewBox="0 0 460 1000" preserveAspectRatio="xMinYMax slice"></svg>
+  </div>
+  <div class="shade"></div>
+  <div class="grain"></div>
+
+  <nav class="nav">
+    <a class="mark" href="#"><span data-brand>Wholegrain</span></a>
+    <div class="links">
+      <a href="#" data-en="Platform">Plattform</a>
+      <a href="#">Open Source</a>
+      <a href="#">Login</a>
+      <a class="btn" href="#"><span data-en="Get in touch">Kontakt</span> <span class="arr">→</span></a>
+    </div>
+  </nav>
+
+  <div class="copy">
+    <h1 data-en="Your wealth,<br><em>in good order.</em>">Ruhe<br><em>im Vermögen.</em></h1>
+    <p class="sub" data-en="You manage your wealth yourself. We keep the numbers in order, with one controller who knows your structure.">Sie führen Ihr Vermögen selbst. Wir halten die Zahlen in Ordnung, mit einem Controller, der Ihre Struktur kennt.</p>
+    <a class="btn" href="#"><span data-en="Book a conversation">Gespräch vereinbaren</span> <span class="arr">→</span></a>
+    <a class="txt" href="#more" data-en="How it works">So funktioniert es</a>
+  </div>
+</section>
+
+<section id="more" data-below></section>
+
+<script>
+(() => {
+  const rng = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const leaf = (l, w) => `M0,0C${l * .25},${-w} ${l * .75},${-w * .85} ${l},0C${l * .75},${w * .85} ${l * .25},${w} 0,0Z`;
+
+  // one branch: a curved stem with leaves left and right of it
+  function branch(r, [x0, y0], [cx, cy], [x1, y1], n, len, fat, fill) {
+    let s = `<path d="M${x0},${y0}Q${cx},${cy} ${x1},${y1}" fill="none" stroke="${fill}" stroke-width="${len * .035}" stroke-linecap="round"/>`;
+    for (let i = 1; i <= n; i++) {
+      const t = i / (n + .4), a = 1 - t;
+      const px = a * a * x0 + 2 * a * t * cx + t * t * x1, py = a * a * y0 + 2 * a * t * cy + t * t * y1;
+      const dx = 2 * a * (cx - x0) + 2 * t * (x1 - cx), dy = 2 * a * (cy - y0) + 2 * t * (y1 - cy);
+      const ang = Math.atan2(dy, dx) * 180 / Math.PI + (i % 2 ? 1 : -1) * (38 + r() * 30);
+      const l = len * (.65 + r() * .6) * (1 - .35 * t);
+      s += `<path d="${leaf(l, l * fat)}" fill="${fill}" transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${ang.toFixed(1)})"/>`;
+    }
+    return s;
+  }
+
+  const r = rng(4);
+  document.getElementById('l1').innerHTML =
+    branch(r, [1010, 60], [760, 120], [560, 330], 9, 120, .2, '#5b4634') +
+    branch(r, [1010, 300], [820, 330], [690, 520], 8, 105, .2, '#5b4634') +
+    branch(r, [900, -10], [760, 40], [640, 20], 6, 95, .2, '#5b4634');
+  document.getElementById('l2').innerHTML =
+    branch(r, [1010, 180], [700, 200], [470, 470], 10, 170, .22, '#5b4634') +
+    branch(r, [1010, 520], [860, 560], [760, 720], 7, 150, .22, '#5b4634');
+  document.getElementById('pl').innerHTML =
+    branch(r, [10, 1010], [60, 600], [250, 300], 7, 230, .26, '#1d241a') +
+    branch(r, [-20, 1010], [20, 520], [90, 60], 8, 210, .26, '#222b1e') +
+    branch(r, [60, 1010], [200, 800], [400, 690], 5, 200, .28, '#182016');
+})();
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

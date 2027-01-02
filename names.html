@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Namensvorschläge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:400 15.5px/1.6 'Inter',system-ui,sans-serif;color:#1c1a17;background:#f6f3ec;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+main{max-width:1180px;margin:0 auto;padding:clamp(36px,7vh,80px) clamp(20px,4vw,56px) 80px}
+.back{font-size:14px;color:#6a6358;text-decoration:none}
+.back:hover{color:#1c1a17}
+h1{font:500 clamp(38px,4.6vw,64px)/1.03 'EB Garamond',Georgia,serif;letter-spacing:-.012em;margin-top:18px}
+.intro{max-width:46em;margin-top:18px;color:#4a453d}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 0;margin-top:28px;background:rgba(246,243,236,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #ddd6c8}
+.chip{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;border:1px solid #cfc7b7;font-size:13.5px;font-weight:500;line-height:1}
+.chip:hover{border-color:#1c1a17}
+.chip.on{background:#1c1a17;border-color:#1c1a17;color:#f6f3ec}
+.count{margin-left:auto;font-size:13px;color:#7a7265}
+h2{font:500 28px/1.1 'EB Garamond',Georgia,serif;margin:44px 0 6px}
+.row{display:grid;grid-template-columns:11em 1fr auto;gap:8px 24px;align-items:baseline;padding:13px 0;border-bottom:1px solid #ddd6c8}
+.row a.n{font:500 25px/1.1 'EB Garamond',Georgia,serif;text-decoration:none;white-space:nowrap}
+.row a.n:hover{text-decoration:underline;text-underline-offset:4px}
+.star{font:500 10.5px 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a3a22;margin-left:8px;vertical-align:middle}
+.row p{color:#4a453d;font-size:14.5px}
+.dom{display:flex;gap:6px;white-space:nowrap}
+.d{font:500 12px/1 'Inter',sans-serif;padding:6px 9px;border-radius:6px}
+.d.free{background:#dfeadb;color:#24552f}
+.d.taken{background:#ece6da;color:#a39a8a;text-decoration:line-through}
+.d.unknown{background:#f1e6c9;color:#7a5c10}
+.note{color:#5b554b;max-width:54em;margin-top:30px;font-size:14.5px}
+@media(max-width:820px){.row{grid-template-columns:1fr}}
+.menu{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:clamp(28px,5vh,56px);font-size:14px}
+.menu b{font:500 22px/1 'EB Garamond',Georgia,serif;letter-spacing:-.02em;margin-right:auto}
+.menu a{text-decoration:none;padding:8px 14px;border-radius:999px;color:#4a453d}
+.menu a:hover{color:#1c1a17;background:rgba(28,26,23,.06)}
+.menu a.on{background:#1c1a17;color:#f6f3ec}
+</style>
+</head>
+<body>
+<main>
+  <nav class="menu"><b>design examples</b><a href="index.html">Landing Pages</a><a href="index.html#names-h">Engere Auswahl</a><a href="names.html" class="on">Alle 63 Namen</a><a href="01-feld.html">Mit Seite 1 starten →</a></nav>
+  <h1>Namensvorschläge</h1>
+  <p class="intro">Alternativen zu „Wholegrain“: kurz, für Deutsche leicht zu sprechen, überwiegend aus der Natur rund ums Korn, dazu eine Runde aus der Sprache von Buchhaltung und Recht. Ein Klick auf einen Namen zeigt alle Landing Pages mit diesem Namen.</p>
+
+  <div class="bar">
+    <button class="chip on" data-f="all">Alle</button>
+    <button class="chip" data-f="fav">Favoriten</button>
+    <button class="chip" data-f="io">auch .io frei</button>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div id="list"></div>
+
+  <p class="note"><b>Zur Domain-Prüfung.</b> Stand 18. Dezember 2026. Für .finance, .com und .de wurde die jeweilige Registry direkt abgefragt (RDAP): „frei“ heißt, dass dort kein Eintrag existiert. Für .io gibt es diese Abfrage nicht öffentlich, dort steht „frei“ für eine DNS-Abfrage ohne Nameserver; gelb heißt unklar. Nicht geprüft sind Premium-Preise der Registry und Markenrechte. Vor einer Entscheidung die engere Auswahl beim Registrar sowie bei DPMA und EUIPO prüfen.</p>
+</main>
+<script>
+(() => {
+  const DATA = [{"g": "Korn und Feld", "n": "Emmer", "t": "Urgetreide, eines der ersten angebauten Körner. Klingt wie der Name einer Privatbank.", "f": 1, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Korn und Feld", "n": "Einkorn", "t": "Ältester Kulturweizen, wörtlich „ein Korn“: ein Hauptbuch, eine Quelle. Nah an „Einhorn“.", "f": 1, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "free"}}, {"g": "Korn und Feld", "n": "Halm", "t": "Trägt die Ähre. Eine Silbe, klingt im Englischen nach „calm“.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Korn und Feld", "n": "Farro", "t": "Italienisch für Emmer. Warm und in jeder Sprache leicht, sagt im Deutschen aber nichts.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Korn und Feld", "n": "Granum", "t": "Lateinisch für Korn, Wurzel von „granular“. Seriös, etwas Kanzlei.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Korn und Feld", "n": "Dinkel", "t": "Jeder kennt es. Freundlich, aber nah an der Bäckerei.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "free"}}, {"g": "Korn und Feld", "n": "Saat", "t": "Was man heute legt und später erntet. Eine Silbe.", "f": 1, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Korn und Feld", "n": "Keim", "t": "Der Anfang von allem. Im Deutschen auch der Krankheitskeim.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Korn und Feld", "n": "Spross", "t": "Wachstum und Nachkomme zugleich.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "free"}}, {"g": "Korn und Feld", "n": "Ernte", "t": "Der Ertrag. Sehr deutsch.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "free"}}, {"g": "Korn und Feld", "n": "Krume", "t": "Die fruchtbare oberste Bodenschicht.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "free"}}, {"g": "Korn und Feld", "n": "Acker", "t": "Bodenständig und ehrlich. Englisch „acre“ liegt nah.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Korn und Feld", "n": "Flur", "t": "Das offene Feld. Im Alltag aber der Hausflur.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Korn und Feld", "n": "Tenne", "t": "Wo das Korn gedroschen und gezählt wird.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Korn und Feld", "n": "Mahd", "t": "Der Schnitt. Schön, aber kaum jemand kann es schreiben.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Am Feldrand", "n": "Mohn", "t": "Der rote Punkt im Kornfeld. Gutes Logo-Motiv.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Am Feldrand", "n": "Klee", "t": "Glück und Ertrag. Auch Paul Klee.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Am Feldrand", "n": "Lein", "t": "Flachs, alte Kulturpflanze. Kurz und weich.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Am Feldrand", "n": "Aue", "t": "Fruchtbares Land am Fluss. Drei Buchstaben.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Am Feldrand", "n": "Lerche", "t": "Der Vogel über dem Kornfeld.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Bäume", "n": "Eiche", "t": "Beständigkeit. Für Englischsprachige schwer.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Bäume", "n": "Linde", "t": "Der Baum in der Dorfmitte, unter dem verhandelt wurde. Aber auch Linde AG.", "f": 1, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Bäume", "n": "Ulme", "t": "Selten, elegant, leicht zu sprechen.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "free"}}, {"g": "Bäume", "n": "Erle", "t": "Wächst am Wasser. Weich im Klang.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Bäume", "n": "Birke", "t": "Hell und nordisch.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Bäume", "n": "Buche", "t": "Steckt in „Buch“ und „buchen“, passt zum Hauptbuch.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "free"}}, {"g": "Bäume", "n": "Zeder", "t": "Langlebig und edel.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Bäume", "n": "Ahorn", "t": "Klar und freundlich.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Bäume", "n": "Zirbe", "t": "Alpenkiefer, wächst langsam und wird sehr alt.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "free"}}, {"g": "Bäume", "n": "Hain", "t": "Der kleine, gepflegte Wald.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Wasser und Küste", "n": "Quell", "t": "Ursprung. Passt zu „jede Zahl hat eine Quelle“.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Wasser und Küste", "n": "Ufer", "t": "Fester Boden am Wasser.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "free"}}, {"g": "Wasser und Küste", "n": "Bucht", "t": "Der geschützte Platz. „Buchen“ klingt mit.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Wasser und Küste", "n": "Priel", "t": "Wasserlauf im Watt. Norddeutsch und eigen.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "free"}}, {"g": "Wasser und Küste", "n": "Watt", "t": "Weite und Ruhe. Aber auch die Einheit.", "f": 0, "d": {"finance": "taken", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Wasser und Küste", "n": "Luv", "t": "Die dem Wind zugewandte Seite. Englisch liest man „love“.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Berg und Stein", "n": "Grat", "t": "Der Weg oben am Berg.", "f": 1, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Berg und Stein", "n": "Firn", "t": "Alter, fester Schnee. Kurz und kühl.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Berg und Stein", "n": "Alm", "t": "Weide in der Höhe. Drei Buchstaben.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "unknown"}}, {"g": "Berg und Stein", "n": "Kiesel", "t": "Glatt, handlich, sympathisch.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Berg und Stein", "n": "Quarz", "t": "Hart und klar.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Berg und Stein", "n": "Schiefer", "t": "Schicht für Schicht. Lang, für Englischsprachige schwer.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Berg und Stein", "n": "Lehm", "t": "Der Stoff, aus dem gebaut wird.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Tiere", "n": "Falke", "t": "Überblick aus der Höhe.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Tiere", "n": "Reiher", "t": "Geduldig und genau.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Tiere", "n": "Kranich", "t": "Zieht in Formation und kehrt verlässlich zurück.", "f": 1, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Tiere", "n": "Milan", "t": "Der Greifvogel. Viele denken zuerst an Mailand.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "unknown"}}, {"g": "Tiere", "n": "Luchs", "t": "„Augen wie ein Luchs“, passt zu Controlling.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Tiere", "n": "Dachs", "t": "Gründlich, baut über Generationen am selben Bau.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Tiere", "n": "Biber", "t": "Der Baumeister. Etwas niedlich.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Buchhaltung, Recht, Verwahrung", "n": "Kustos", "t": "Der Hüter einer Sammlung, verwandt mit „Custodian“. Trifft die Rolle genau.", "f": 1, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "free"}}, {"g": "Buchhaltung, Recht, Verwahrung", "n": "Testat", "t": "Der Bestätigungsvermerk des Prüfers. Könnte nach Wirtschaftsprüfung klingen.", "f": 1, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Buchhaltung, Recht, Verwahrung", "n": "Fazit", "t": "Das Ergebnis unterm Strich. Rein deutsch, schwer zu schützen.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "free"}}, {"g": "Buchhaltung, Recht, Verwahrung", "n": "Valuta", "t": "Wertstellung. Echtes Finanzwort, drei Silben.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Buchhaltung, Recht, Verwahrung", "n": "Mandat", "t": "Der Auftrag, für jemanden zu handeln. Klingt nach Kanzlei.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "free"}}, {"g": "Buchhaltung, Recht, Verwahrung", "n": "Prokura", "t": "Vollmacht im Handelsrecht. Verspricht eine Vollmacht, die es nicht gibt.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Buchhaltung, Recht, Verwahrung", "n": "Siegel", "t": "Verschluss und Echtheitsbeweis. Häufiger Nachname.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Buchhaltung, Recht, Verwahrung", "n": "Anker", "t": "Halt. Stark besetzt, unter anderem durch Anker (Elektronik).", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Buchhaltung, Recht, Verwahrung", "n": "Nordlot", "t": "Kunstwort aus Norden und Lot. Muss erklärt werden.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "free"}}, {"g": "Buchhaltung, Recht, Verwahrung", "n": "Hort", "t": "Schatz und sicherer Ort. Im Alltag die Kinderbetreuung.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Buchhaltung, Recht, Verwahrung", "n": "Ganz", "t": "Die erste Hälfte von Wholegrain, übersetzt. Klingt wie „Gans“.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Buchhaltung, Recht, Verwahrung", "n": "Stamm", "t": "Stammbaum und Stammkapital. Stammtisch liegt nah.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}, {"g": "Buchhaltung, Recht, Verwahrung", "n": "Lotse", "t": "Bringt Schiffe in den Hafen. Für Englischsprachige nicht aussprechbar.", "f": 0, "d": {"finance": "free", "com": "taken", "de": "taken", "io": "taken"}}];
+  const TLD = ['finance', 'io', 'de', 'com'];
+  let f = 'all';
+  const list = document.getElementById('list');
+  function render() {
+    const rows = DATA.filter((x) => f === 'all' || (f === 'fav' && x.f) || (f === 'io' && x.d.finance === 'free' && x.d.io === 'free'));
+    let html = '', g = '';
+    for (const x of rows) {
+      if (x.g !== g) { g = x.g; html += `<h2>${g}</h2>`; }
+      html += `<div class="row"><div><a class="n" href="index.html" data-name="${x.n}">${x.n}</a>${x.f ? '<span class="star">Favorit</span>' : ''}</div><p>${x.t}</p><div class="dom">${TLD.map((t) => `<span class="d ${x.d[t]}" title="${x.n.toLowerCase()}.${t}: ${x.d[t] === 'free' ? 'frei' : x.d[t] === 'taken' ? 'vergeben' : 'unklar'}">.${t}</span>`).join('')}</div></div>`;
+    }
+    list.innerHTML = html;
+    document.getElementById('count').textContent = `${rows.length} von ${DATA.length} Namen`;
+    document.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c.dataset.f === f));
+  }
+  document.addEventListener('click', (e) => {
+    const c = e.target.closest('.chip'); if (c) { f = c.dataset.f; render(); return; }
+    const n = e.target.closest('a.n'); if (n) { try { localStorage.setItem('wg-prop-name', n.dataset.name); } catch (err) { /* ignore */ } n.href = 'index.html?name=' + encodeURIComponent(n.dataset.name); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

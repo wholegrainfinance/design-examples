@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bogen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* 11 Bogen. An arcade in low sun: stone, shadow, and light falling through in a rhythm.
+   Says permanence and structure without a mountain. */
+:root{--bg:#f3ecdf;--fg:#2a2118;--muted:#756856;--line:#dcd0bb;--display:'Cormorant Garamond',Georgia,serif;--body:'Inter',system-ui,sans-serif;--display-w:500}
+.hero{color:var(--fg);background:#d9c5a6}
+.hero .shade{background:linear-gradient(90deg,rgba(217,197,166,.5),rgba(217,197,166,0) 45%)}
+.grain{opacity:.3;mix-blend-mode:multiply}
+.mark{font-family:var(--display);font-size:22px;font-weight:500;letter-spacing:.32em;text-transform:uppercase}
+.nav .btn{background:var(--fg);color:#f3ecdf}
+.copy{position:absolute;left:clamp(22px,7vw,130px);top:clamp(130px,24vh,250px);max-width:560px}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(46px,6vw,100px);line-height:.98;letter-spacing:-.015em}
+h1 em{font-style:italic;font-weight:400}
+.sub{margin-top:24px;font-size:17.5px;line-height:1.55;max-width:24em;color:#4a3d2f}
+.copy .btn{margin-top:32px;background:var(--fg);color:#f3ecdf;padding:14px 22px}
+@media(max-width:760px){.hero .shade{background:linear-gradient(180deg,rgba(217,197,166,.85) 30%,rgba(217,197,166,0) 70%)}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <svg class="art" id="art" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice"></svg>
+  <div class="shade"></div>
+  <div class="grain"></div>
+  <nav class="nav">
+    <a class="mark" href="#"><span data-brand>Wholegrain</span></a>
+    <div class="links">
+      <a href="#" data-en="Platform">Plattform</a>
+      <a href="#">Open Source</a>
+      <a href="#">Login</a>
+      <a class="btn" href="#"><span data-en="Get in touch">Kontakt</span> <span class="arr">→</span></a>
+    </div>
+  </nav>
+  <div class="copy">
+    <h1 data-en="Built<br><em>to last.</em>">Gebaut,<br><em>um zu bleiben.</em></h1>
+    <p class="sub" data-en="Wealth that is meant to outlast a generation needs order that does too. <span data-brand></span> keeps it.">Vermögen, das eine Generation überdauern soll, braucht eine Ordnung, die das auch tut. <span data-brand></span> hält sie.</p>
+    <a class="btn" href="#more"><span data-en="Book a conversation">Gespräch vereinbaren</span> <span class="arr">→</span></a>
+  </div>
+</section>
+<section id="more" data-below></section>
+<script>
+(() => {
+  // wall with arched openings, the sky behind, and the light each opening throws on the floor
+  const FLOOR = 650, TOP = 250, AW = 180, GAP = 262, X0 = 640, N = 4, SK = 1.05;
+  const arch = (x, w, top, bot) => `M${x},${bot}V${top + w / 2}A${w / 2},${w / 2} 0 0 1 ${x + w},${top + w / 2}V${bot}Z`;
+  let holes = '', reveals = '', light = '';
+  for (let i = 0; i < N; i++) {
+    const x = X0 + i * GAP;
+    holes += arch(x, AW, TOP, FLOOR);
+    reveals += `<path d="${arch(x, AW, TOP, FLOOR)}M${x + 26},${FLOOR}V${TOP + AW / 2 + 6}A${AW / 2 - 8},${AW / 2} 0 0 1 ${x + AW},${TOP + AW / 2}V${FLOOR}Z" fill-rule="evenodd" fill="#a98f6d"/>`;
+    // the opening mirrored onto the floor and sheared away from the sun
+    const pts = []; const h = FLOOR - TOP, R = AW / 2;
+    for (let k = 0; k <= 24; k++) { const a = Math.PI - k / 24 * Math.PI, ax = x + 26 + (AW - 26) / 2 + Math.cos(a) * (AW - 26) / 2, ay = (h - R) + Math.sin(a) * R; pts.push([ax, ay]); }
+    const all = [[x + 26, 0], ...pts, [x + AW, 0]].map(([ax, ay]) => `${(ax - ay * SK * .62).toFixed(1)},${(FLOOR + ay * .62).toFixed(1)}`);
+    light += `<polygon points="${all.join(' ')}" fill="url(#lt)"/>`;
+  }
+  document.getElementById('art').innerHTML = `
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb4cf"/><stop offset=".7" stop-color="#d9d6c8"/><stop offset="1" stop-color="#f1dcb9"/></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dcc8a9"/><stop offset="1" stop-color="#c4ab88"/></linearGradient>
+      <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a38a6b"/><stop offset="1" stop-color="#7d6850"/></linearGradient>
+      <linearGradient id="lt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3bd"/><stop offset="1" stop-color="#f6e3bd" stop-opacity=".55"/></linearGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+    </defs>
+    <rect x="560" y="200" width="1100" height="${FLOOR - 200}" fill="url(#sky)"/>
+    <path d="M560,${FLOOR - 26}C800,${FLOOR - 60} 1100,${FLOOR - 34} 1660,${FLOOR - 70}V${FLOOR}H560Z" fill="#8f9b86" opacity=".7"/>
+    ${reveals}
+    <path d="M-200,-200H1800V${FLOOR}H-200Z${holes}" fill-rule="evenodd" fill="url(#wall)"/>
+    <rect x="-200" y="${TOP - 62}" width="2000" height="7" fill="#b9a07d" opacity=".6"/>
+    <rect x="-200" y="${FLOOR}" width="2000" height="${900 - FLOOR + 300}" fill="url(#fl)"/>
+    <g filter="url(#soft)">${light}</g>
+    <rect x="-200" y="${FLOOR - 1}" width="2000" height="3" fill="#8a7458"/>`;
+})();
+</script>
+<script src="shared.js"></script>
+</body>
+</html>
